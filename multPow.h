@@ -4,6 +4,7 @@
 #include <stdexcept>
 #include <vector>
 
+using namespace std;
 using mat = vector<vector<complex<float>>>;
 
 

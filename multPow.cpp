@@ -1,6 +1,5 @@
 #include "multPow.h"
 
-using namespace std;
 
 
 mat multiplyMatrix(

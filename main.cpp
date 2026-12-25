@@ -1,11 +1,12 @@
 #include "IOvalidation.h"
-
+#include "multPow.h"
 
 
 
 int main(){
     mat matrix1;
     mat matrix2;
+    mat res;
     char op;
     int pow;
 
@@ -16,8 +17,15 @@ int main(){
        cout<<e.what();
        return 0;
     } 
-    printMatrix(matrix1);
-    printMatrix(matrix2);
+    switch (op){
+        case '*':
+            res=multiplyMatrix(matrix1,matrix2);
+            break;
+        case '^':
+            res=powerMatrix(matrix1,pow);
+            break;
+    };
+    printMatrix(res);     
     
     return 0;
 

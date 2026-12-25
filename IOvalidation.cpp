@@ -14,6 +14,12 @@ complex <float> parseComplexIn (string input){
     size_t pos = input.find_last_of("+-");
 
     if(input.back()!= 'i'){
+        for (int i=0;i<input.size();i++){
+            if (i==0 &&  (input[i]=='.' || isdigit(input[i])==1  || input[i]== '-' || input[i]=='+' ) );
+            else if (isdigit(input[i])==0 && input[i]!='.'){
+                throw runtime_error ("ERROR");
+            }
+        }
         return {stof(input.c_str()),0} ;
     }
     if (input.front()=='i'){
