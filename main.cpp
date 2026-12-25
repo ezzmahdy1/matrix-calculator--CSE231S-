@@ -1,5 +1,6 @@
 #include "IOvalidation.h"
 #include "multPow.h"
+#include "detTranspose.h"
 
 
 
@@ -7,6 +8,7 @@ int main(){
     mat matrix1;
     mat matrix2;
     mat res;
+    complex<float> Dres=0;
     char op;
     int pow;
 
@@ -19,13 +21,25 @@ int main(){
     } 
     switch (op){
         case '*':
-            res=multiplyMatrix(matrix1,matrix2);
+            res= multiplyMatrix(matrix1,matrix2);
+            printMatrix(res);
             break;
         case '^':
-            res=powerMatrix(matrix1,pow);
+            res= powerMatrix(matrix1,pow);
+            printMatrix(res);
             break;
+        case 'D':
+            Dres= determinant(matrix1);
+            cout<<parseComplexOut(Dres) ;
+            break;
+        case 'T':
+            res= transpose(matrix1);
+            printMatrix(res);
+            break;
+        
+            
     };
-    printMatrix(res);     
+         
     
     return 0;
 

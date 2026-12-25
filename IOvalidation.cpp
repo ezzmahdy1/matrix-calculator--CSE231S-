@@ -1,4 +1,5 @@
 #include "IOvalidation.h"
+#include "detTranspose.h"
 
 using namespace std;
 using mat = vector<vector<complex<float>>>;
@@ -179,6 +180,7 @@ void setInputs( mat& matrix1,mat& matrix2,char& op, int& pow){
     else if(op=='*'||op=='/'){
         getline(cin,input);
         matrix2= parseIn(input);
+        complex <float> zero =(0,0);
 
         int col1=matrix1.at(0).size()+1;
         int row2=matrix2.size()+1;
@@ -187,9 +189,9 @@ void setInputs( mat& matrix1,mat& matrix2,char& op, int& pow){
         }
         if  (op=='/'){
             int col2 = matrix2.at(0).size()+1;
-                                                                                    if (row2!=col2 || 1==0){  // if determinant = 0 then it throws an error
-                                                                                        throw runtime_error("ERROR");
-                                                                                    }
+            if (row2!=col2 || determinant(matrix2)==zero){  // if determinant = 0 then it throws an error
+                throw runtime_error("ERROR");
+            }
                                                                                 
 
         }
@@ -224,10 +226,11 @@ void setInputs( mat& matrix1,mat& matrix2,char& op, int& pow){
 
     else if(op=='I'){
         int col=matrix1.at(0).size()+1;
+        complex <float> zero =(0,0);
         int row=matrix1.size()+1;
-                                                                                        if (col!=row || 1==0){ //same as one above
-                                                                                            throw runtime_error("ERROR");
-                                                                                        }
+        if (col!=row || determinant(matrix1)==zero){ //same as one above
+            throw runtime_error("ERROR");
+        }
 
         return;
     }
