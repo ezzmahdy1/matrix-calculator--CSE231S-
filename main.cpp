@@ -1,6 +1,7 @@
 #include "IOvalidation.h"
 #include "multPow.h"
 #include "detTranspose.h"
+#include "addSub.h"
 
 
 
@@ -34,6 +35,14 @@ int main(){
             break;
         case 'T':
             res= transpose(matrix1);
+            printMatrix(res);
+            break;
+        case '+':
+            res=addMat(matrix1,matrix2);
+            printMatrix(res);
+            break;
+        case '-':
+            res=subtractMat(matrix1,matrix2);
             printMatrix(res);
             break;
         
