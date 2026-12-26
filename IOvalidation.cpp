@@ -1,5 +1,4 @@
 #include "IOvalidation.h"
-#include "detTranspose.h"
 
 using namespace std;
 using mat = vector<vector<complex<float>>>;

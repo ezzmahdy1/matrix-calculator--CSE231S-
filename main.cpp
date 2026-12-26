@@ -2,6 +2,7 @@
 #include "multPow.h"
 #include "detTranspose.h"
 #include "addSub.h"
+#include "invDiv.h"
 
 
 
@@ -43,6 +44,14 @@ int main(){
             break;
         case '-':
             res=subtractMat(matrix1,matrix2);
+            printMatrix(res);
+            break;
+        case 'I':
+            res=inverse(matrix1);
+            printMatrix(res);
+            break;
+        case '/':
+            res=divide(matrix1,matrix2);
             printMatrix(res);
             break;
         

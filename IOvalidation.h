@@ -8,6 +8,8 @@
 #include <exception>
 #include <complex>
 #include <limits>
+#include "detTranspose.h"
+
 
 using namespace std;
 using mat = vector<vector<complex<float>>>;
