@@ -1,7 +1,7 @@
 #include "IOvalidation.h"
 
 using namespace std;
-using mat = vector<vector<complex<float>>>;
+using mat = vector<vector<complex<float>>>; 
 
 
 string numToString(float num) {
@@ -10,11 +10,11 @@ string numToString(float num) {
     return ss.str();
 }
 
-complex <float> parseComplexIn (string input){
+complex <float> parseComplexIn (string input){  //A+Bi -> complex
     size_t pos = input.find_last_of("+-");
 
     if(input.back()!= 'i'){
-        for (int i=0;i<input.size();i++){
+        for (int i=0;i<input.size();i++){ //A +A -A
             if (i==0 &&  (input[i]=='.' || isdigit(input[i])==1  || input[i]== '-' || input[i]=='+' ) );
             else if (isdigit(input[i])==0 && input[i]!='.'){
                 throw runtime_error ("ERROR");
@@ -22,24 +22,24 @@ complex <float> parseComplexIn (string input){
         }
         return {stof(input.c_str()),0} ;
     }
-    if (input.front()=='i'){
+    if (input.front()=='i'){//i
         return {0,1};
     }
     
-    else if(input.substr(0,2)=="-i"){
+    else if(input=="-i"){
         return{0,-1};
     }
 
-    input.pop_back();
+    input.pop_back(); //A+B
 
-    if(pos == string::npos || pos==0){
+    if(pos == string::npos || pos==0){ // 3 5 -5
         return {0,stof(input.c_str() ) };
     }
 
-    string real=input.substr(0,pos).c_str();
-    string imag=input.substr(pos).c_str();
+    string real=input.substr(0,pos).c_str(); //A
+    string imag=input.substr(pos).c_str(); //+B
 
-    if (imag=="+"||imag=="-"){
+    if (imag=="+"||imag=="-"){ //A+i A-i
         imag+="1";
     }
 
@@ -50,57 +50,59 @@ complex <float> parseComplexIn (string input){
 
 }
 
-string parseComplexOut (complex <float> no){
+string parseComplexOut (complex <float> no){ // complex -> A+Bi
     string out="";
-    if (no.imag()==0){
-        if (no.real()==0){
+    float A= no.real();
+    float B=no.imag();
+    if (B==0){
+        if (A==0){
             return "0";
         }
         else{
-            out+=numToString(no.real());
+            out+=numToString(A);
             return out;
         }
     }
-    else if (no.imag()==1 || no.imag()==-1){
-        if (no.real()==0){
-            if (no.imag()==1){
+    else if (B==1 || B==-1){ //B= i or -i
+        if (A==0){ // i or -i
+            if (B==1){
                 return out+="i";
             }
             else{
                 return out+="-i";
             }
         }
-        else{
-            if (no.imag()==1){
-                return out+=numToString(no.real())+"+i";
+        else{ //A != 0
+            if (B==1){
+                return out+=numToString(A)+"+i";
             }
-            if(no.imag()==-1){
-                return out+= numToString(no.real())+"-i";
+            if(B==-1){
+                return out+= numToString(A)+"-i";
             }
         }
     }
-    else if(no.imag()>0){
-        if (no.real()==0){
-            return out+=numToString(no.imag())+"i";    
+    else if(B>0){ //A+Bi
+        if (A==0){  
+            return out+=numToString(B)+"i";    
         }
-        return out+=numToString(no.real())+"+"+numToString(no.imag())+"i";
+        return out+=numToString(A)+"+"+numToString(B)+"i";
     }
-    else{
-        if (no.real()==0){
-            return out+=numToString(no.imag())+"i";    
+    else{ //A-Bi
+        if (A==0){
+            return out+=numToString(B)+"i";    
         }
-        return out+=numToString(no.real())+numToString(no.imag())+"i";
+        return out+=numToString(A)+numToString(B)+"i";
     }
 
     return out;
 
 }
 
-mat parseIn(string input){
+mat parseIn(string input){ //string -> matrix  || [1 2 3;4 5 6;7 8 9]
 
     
     input.erase(0,1);
-    input.pop_back();
+    input.pop_back(); // 1 2 3;4 5 6;7 8 9
 
     if (input.empty()){
         throw runtime_error ("ERROR");
@@ -114,26 +116,26 @@ mat parseIn(string input){
     string element;
     int noColumns=0;
 
-    while (getline(rowDiv,sRow,';')){
+    while (getline(rowDiv,sRow,';')){ //1 2 3
         stringstream eleDiv (sRow);
-        while (eleDiv >> element ){
+        while (eleDiv >> element ){ //1
             row.push_back(parseComplexIn(element));
             
-        }
-
+        } 
+        // row ={1,2,3}
     if (matrix.size() != 0 && noColumns != row.size()) {
         throw runtime_error("ERROR");
     }
         
 
         noColumns=row.size();
-        matrix.push_back(row);
+        matrix.push_back(row); //matrix = {{1,2,3},...}
         row.clear();
     }
     return matrix;
 }
 
-void printMatrix(mat matrix){
+void printMatrix(mat matrix){ // matrix -> output [1 2 3;4 5 6;7 8 9]
     cout<<"[ ";
     for (int i =0;i<matrix.size();i++){
         for (int j=0 ;j<matrix.at(i).size();j++){
@@ -181,8 +183,8 @@ void setInputs( mat& matrix1,mat& matrix2,char& op, int& pow){
         matrix2= parseIn(input);
         complex <float> zero =(0,0);
 
-        int col1=matrix1.at(0).size()+1;
-        int row2=matrix2.size()+1;
+        int col1=matrix1.at(0).size();
+        int row2=matrix2.size();
         if (col1!=row2){
             throw runtime_error("ERROR");
         }
